@@ -2,7 +2,7 @@ FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
-FROM ghcr.io/ublue-os/brew:latest@sha256:974ce5e4d6d5fceb6151910957515a42c0eefced4ea386fdfadb0fbad84499a5 AS brew
+FROM ghcr.io/ublue-os/brew:latest@sha256:ccd8c4343f741d40c62e98e50e5fdddb4fe6bd11b63278e26d7dd71f141036aa AS brew
 
 FROM docker.io/library/alpine:edge AS mark
 
