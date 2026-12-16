@@ -29,8 +29,6 @@ jobs:
       name: Dispatch build
       run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY"
 on:
-  schedule:
-  - cron: "0 0 * * *"
   workflow_dispatch:
 permissions:
   actions: write
