@@ -19,7 +19,7 @@ RUN --mount=type=cache,destination=/etc/apk/cache \
     do yq '(.packages + .packages-x86_64)[]' "$file" >> /mark; \
     done && echo 'plasma-welcome-fedora' >> /mark
 
-FROM quay.io/fedora/fedora-kinoite:45
+FROM quay.io/fedora/fedora-kinoite:46@sha256:615dcf33bc56551937f91be70ec9d57f6fc47a80a1b45931b2a9f7bde21f3f40
 
 RUN --mount=type=bind,from=mark,source=/,destination=/mark \
     --mount=type=cache,destination=/var/cache \
