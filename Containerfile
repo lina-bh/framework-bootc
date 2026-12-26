@@ -4,7 +4,7 @@ COPY system_files /system_files
 
 FROM ghcr.io/ublue-os/brew:latest@sha256:974ce5e4d6d5fceb6151910957515a42c0eefced4ea386fdfadb0fbad84499a5 AS brew
 
-FROM docker.io/library/alpine:edge AS mark
+FROM docker.io/library/alpine:edge@sha256:2dea97a48e36f00d50cb2bb9dda99384da355affd1e2041e85dcf20321d9cc83 AS mark
 
 WORKDIR /
 
@@ -19,7 +19,7 @@ RUN --mount=type=cache,destination=/etc/apk/cache \
     do yq '(.packages + .packages-x86_64)[]' "$file" >> /mark; \
     done && echo 'plasma-welcome-fedora' >> /mark
 
-FROM quay.io/fedora/fedora-kinoite:45
+FROM quay.io/fedora/fedora-kinoite:45@sha256:a1727ecac6a0a4aa857d1e349b1e85c00127b5550cf8d0934ed576eb8cc230a0
 
 RUN --mount=type=bind,from=mark,source=/,destination=/mark \
     --mount=type=cache,destination=/var/cache \
